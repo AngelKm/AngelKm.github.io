@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Angel Masano Portfolio</title>
+<meta name="claude:search" content="A one-page professional portfolio for a web developer focused on UI, UX and front end, with an interactive responsive preview that switches between desktop, tablet and phone widths. Bold cobalt and yellow design with project cards, an experience timeline, skills and contact links. Also called a developer portfolio, personal website or online resume.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE confident product studio: crisp, energetic, polished
+   IDEA a designer-developer's workbench: a live component on a canvas with selection handles, device toggles and the code beside it
+   PICTURE an interactive browser preview that really reflows between desktop, tablet and phone
+   COLOUR cobalt #1f3bff fields edge to edge, white, warm yellow #ffd84a accent, coral #ff6f59 for selection marks
+   TYPE Space Grotesk 700 display, Inter text
+   LAYOUT laptop: statement left, workbench right in a cobalt band; phone: statement, workbench, chips stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1120);--ink:light-dark(#0d1120,#eef1fb);--soft:light-dark(#4b5468,#aab2c8);--line:light-dark(#e2e5ee,#252b40);--panel:light-dark(#f3f5fb,#151a2c);--co:#1f3bff;--co2:#1430d6;--y:#ffd84a;--cr:#ff6f59;--link:light-dark(#1f3bff,#9fb0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.08;margin:0}
+h2{font-size:clamp(30px,4.2vw,46px);margin-bottom:14px;text-wrap:balance}
+h3{font-size:19px}
+p{margin:0 0 12px}
+a{color:var(--link);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--y);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(44px,6vw,88px);padding-inline:max(5vw,16px)}
+.lede{color:var(--soft);font-size:17px;max-width:62ch;margin-bottom:28px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--y);color:#0d1120;padding:10px 14px;border-radius:8px;font-weight:600;z-index:20}
+.skip:focus{top:12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<style>
+.top{position:sticky;top:0;z-index:10;background:var(--co);color:#fff;padding-inline:max(5vw,16px);border-bottom:1px solid rgba(255,255,255,.16)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:19px;color:#fff;text-decoration:none}
+.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--y);color:#0d1120;font-size:15px}
+.nav{display:flex;gap:2px;flex-wrap:wrap}
+.nav a{color:#fff;text-decoration:none;font-weight:500;font-size:15px;padding:10px 12px;border-radius:9px}
+.nav a:hover{background:rgba(255,255,255,.14)}
+@media(max-width:640px){.nav a{padding:8px 8px;font-size:14px}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top"><span class="mark" aria-hidden="true">AM</span>Angel Masano</a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#projects">Work</a><a href="#process">Process</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+  </nav>
+</div></header>
+
+<main id="main">
+<style>
+.hero{background:var(--co);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.13) 1.2px,transparent 1.2px);background-size:22px 22px;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(40px,5vw,62px);line-height:1.02;margin-bottom:18px;text-wrap:balance}
+.hero h1 span{background:var(--y);color:#0d1120;padding:0 .12em;border-radius:.12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hero .role{font-family:"Space Grotesk",sans-serif;font-size:clamp(18px,2vw,21px);font-weight:500;margin-bottom:14px;color:#dfe5ff}
+.hero p.intro{font-size:17px;color:#e6eaff;max-width:52ch;margin-bottom:26px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:12px;font-weight:600;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn.y{background:var(--y);color:#0d1120;box-shadow:0 4px 0 #c9a300}
+.btn.o{border:2px solid #fff;color:#fff}
+.btn:hover{transform:translateY(-2px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:13.5px;font-weight:500;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22)}
+@media(max-width:880px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band hero" id="top"><div class="wrap">
+  <div>
+    <p class="role">Web Developer · UI, UX and Front End</p>
+    <h1>I design and build <span>accessible</span> web experiences.</h1>
+    <p class="intro">From a custom WordPress theme that launched 11 research websites to Pressbooks, Moodle and Power Platform builds, I turn content and business needs into responsive, on-brand interfaces for universities and organizations.</p>
+    <div class="cta">
+      <a class="btn y" href="#projects">See my work</a>
+      <a class="btn o" href="#contact">Get in touch</a>
+    </div>
+    <div class="chips" aria-label="Core stack"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>PHP</span><span>WordPress</span><span>Gutenberg</span><span>WCAG</span><span>Figma</span></div>
+  </div>
+
+<style>
+.bench{background:#fff;color:#0d1120;border-radius:16px;box-shadow:0 30px 60px -20px rgba(5,12,60,.55),0 0 0 1px rgba(255,255,255,.3);overflow:hidden}
+.tb{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:10px 12px;background:#f1f3f9;border-bottom:1px solid #e1e5f0;flex-wrap:wrap}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:#ff6f59}.dots i+i{background:#ffd84a}.dots i+i+i{background:#3ccf8e}
+.seg{display:inline-flex;background:#e3e7f2;border-radius:10px;padding:3px;gap:2px}
+.seg button{font:600 13px Inter,sans-serif;border:0;background:transparent;color:#3a4358;min-height:34px;padding:0 12px;border-radius:8px;cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:#1f3bff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.wlabel{font:500 12.5px Inter,sans-serif;color:#5d6780;white-space:nowrap}
+.canvas{position:relative;padding:22px 18px 26px;background:#eef1f8;background-image:radial-gradient(#cfd5e6 1px,transparent 1px);background-size:16px 16px;display:flex;justify-content:center}
+.pv{width:100%;container-type:inline-size;background:#fff;border-radius:10px;box-shadow:0 8px 24px -10px rgba(13,17,32,.35);overflow:hidden;transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.pnav{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid #eef0f5}
+.plogo{width:58px;height:12px;border-radius:4px;background:#0d1120}
+.plinks{display:flex;gap:8px}.plinks i{width:28px;height:7px;border-radius:3px;background:#d5dae6}
+.pburger{display:none;width:18px;height:12px;background:linear-gradient(#0d1120 0 2px,transparent 2px 5px,#0d1120 5px 7px,transparent 7px 10px,#0d1120 10px 12px)}
+.phero{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;padding:16px 14px;align-items:center}
+.ptitle{display:grid;gap:7px}.ptitle b{display:block;height:13px;border-radius:4px;background:#0d1120}.ptitle b:nth-child(2){width:75%}
+.ptitle small{display:block;height:7px;border-radius:3px;background:#d5dae6;margin-top:4px}.ptitle small+small{width:85%}
+.pbtnwrap{position:relative;justify-self:start;margin-top:8px}
+.pbtn{display:block;width:96px;height:30px;border-radius:8px;background:#1f3bff}
+.sel{position:absolute;inset:-5px;border:1.5px solid #ff6f59;border-radius:4px;pointer-events:none}
+.sel i{position:absolute;width:7px;height:7px;background:#fff;border:1.5px solid #ff6f59}
+.sel i:nth-child(1){left:-4px;top:-4px}.sel i:nth-child(2){right:-4px;top:-4px}.sel i:nth-child(3){left:-4px;bottom:-4px}.sel i:nth-child(4){right:-4px;bottom:-4px}
+.tag{position:absolute;left:-5px;top:calc(100% + 8px);background:#ff6f59;color:#fff;font:600 11px Inter,sans-serif;padding:2px 7px;border-radius:4px;white-space:nowrap}
+.pimg{height:96px;border-radius:9px;background:linear-gradient(135deg,#ffd84a 0 30%,#ff6f59 30% 58%,#1f3bff 58%)}
+.pcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:4px 14px 16px}
+.pcards div{border:1px solid #e6e9f2;border-radius:8px;padding:8px;display:grid;gap:5px}
+.pcards div::before{content:"";height:34px;border-radius:5px;background:#eef1f8}
+.pcards i{display:block;height:6px;border-radius:3px;background:#d5dae6}.pcards i+i{width:70%}
+@container (max-width:520px){.phero{grid-template-columns:1fr}.pimg{height:70px;order:-1}.pcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:340px){.plinks{display:none}.pburger{display:block}.pcards{grid-template-columns:1fr}}
+.code{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center;padding:12px 14px;background:#0d1120;color:#c9d2ff;font:500 12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.code pre{margin:0;overflow-x:auto;white-space:pre}
+.code .k{color:#ffd84a}.code .v{color:#8ff0c3}
+.badges{display:flex;flex-direction:column;gap:6px;font-family:Inter,sans-serif}
+.badges span{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:rgba(143,240,195,.14);color:#8ff0c3;white-space:nowrap}
+@media(max-width:520px){.code{grid-template-columns:minmax(0,1fr)}.badges{flex-direction:row;flex-wrap:wrap}}
+</style>
+  <figure class="bench" style="margin:0" aria-label="Interactive responsive preview">
+    <div class="tb">
+      <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="seg" role="group" aria-label="Preview width">
+        <button type="button" id="vDesk" data-w="100%" aria-pressed="true">Desktop</button>
+        <button type="button" id="vTab" data-w="68%" aria-pressed="false">Tablet</button>
+        <button type="button" id="vPhone" data-w="40%" aria-pressed="false">Phone</button>
+      </div>
+      <span class="wlabel" id="wlabel">Fluid layout</span>
+    </div>
+    <div class="canvas">
+      <div class="pv" id="pv">
+        <div class="pnav"><span class="plogo"></span><span class="plinks"><i></i><i></i><i></i><i></i></span><span class="pburger"></span></div>
+        <div class="phero">
+          <div class="ptitle"><b></b><b></b><small></small><small></small>
+            <div class="pbtnwrap"><span class="pbtn"></span><span class="sel"><i></i><i></i><i></i><i></i></span><span class="tag">Button · 44px target</span></div>
+          </div>
+          <div class="pimg"></div>
+        </div>
+        <div class="pcards" style="margin-top:14px"><div><i></i><i></i></div><div><i></i><i></i></div><div><i></i><i></i></div></div>
+      </div>
+    </div>
+    <div class="code">
+<pre><span class="k">.cards</span> {
+  display: <span class="v">grid</span>;
+  grid-template-columns:
+    <span class="v">repeat(auto-fit, minmax(14rem, 1fr))</span>;
+}</pre>
+      <div class="badges"><span>Responsive</span><span>WCAG contrast</span><span>Keyboard focus</span></div>
+    </div>
+  </figure>
+</div></section>
+
+<style>
+.figs{background:var(--y);color:#0d1120;padding-inline:max(5vw,16px)}
+.figs .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:20px;padding-block:30px}
+.figs strong{display:block;font-family:"Space Grotesk",sans-serif;font-size:clamp(32px,4vw,46px);font-weight:700;letter-spacing:-.02em;line-height:1.05;white-space:nowrap}
+.figs span{font-size:15px;font-weight:500}
+</style>
+<section class="figs" aria-label="Key results"><div class="wrap">
+  <div><strong>11</strong><span>WordPress research websites launched</span></div>
+  <div><strong>10,000+</strong><span>views on the TRU Resume Catalogue</span></div>
+  <div><strong>1,000+</strong><span>students using my interactive tools</span></div>
+  <div><strong>100+ hrs</strong><span>saved monthly through automation</span></div>
+  <div><strong>50%</strong><span>lift in research website traffic</span></div>
+</div></section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:22px}
+.card{border:1.5px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg);transition:transform .2s,box-shadow .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -18px rgba(31,59,255,.45);border-color:var(--co)}
+.thumb{height:150px;padding:16px 18px 0;background:var(--c1);display:flex;align-items:flex-end}
+.tw{width:100%;height:118px;background:#fff;border-radius:10px 10px 0 0;box-shadow:0 -6px 20px -8px rgba(0,0,0,.35);overflow:hidden}
+.tw .tbar{height:16px;background:#eef1f8;display:flex;gap:4px;align-items:center;padding:0 8px}
+.tw .tbar i{width:5px;height:5px;border-radius:50%;background:#c6ccdc}
+.tw .tbody{display:grid;grid-template-columns:1.2fr 1fr;gap:8px;padding:10px}
+.tw .tl1{height:9px;border-radius:3px;background:#0d1120;width:70%}
+.tw .tl2{height:6px;border-radius:3px;background:#d5dae6;margin-top:6px}
+.tw .tl3{height:6px;border-radius:3px;background:#d5dae6;margin-top:5px;width:80%}
+.tw .tb2{height:14px;width:46px;border-radius:4px;background:var(--c2);margin-top:9px}
+.tw .timg{height:62px;border-radius:6px;background:var(--c2);opacity:.85}
+.cb{padding:20px;display:flex;flex-direction:column;gap:9px;flex:1}
+.cb .meta{font-size:14px;color:var(--soft);font-weight:500}
+.cb p{font-size:15.5px;margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.tags span{font-size:13px;font-weight:500;padding:3px 10px;border-radius:999px;background:var(--panel);color:var(--ink)}
+.go{font-weight:600;font-size:15px;overflow-wrap:anywhere;text-decoration:none}
+.go:hover{text-decoration:underline}
+.sub{font-size:22px;margin:44px 0 16px}
+</style>
+<section class="band" id="projects"><div class="wrap">
+  <h2>Selected work</h2>
+  <p class="lede">Live websites and learning platforms built with researchers, instructors and clients, plus software, data and automation projects.</p>
+  <div class="grid" id="webProjects"></div>
+  <h3 class="sub">Software, data and automation</h3>
+  <div class="grid" id="otherProjects"></div>
+</div></section>
+
+<style>
+.proc{background:var(--co);color:#fff}
+.proc .lede{color:#dfe5ff}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;counter-reset:s}
+.step{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:18px}
+.step b{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--y);color:#0d1120;font-family:"Space Grotesk",sans-serif;margin-bottom:12px}
+.step h3{font-size:18px;margin-bottom:6px}
+.step p{font-size:15px;color:#e6eaff;margin:0}
+@media(max-width:1000px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band proc" id="process"><div class="wrap">
+  <h2>How I work</h2>
+  <p class="lede">The same process I used to take 11 research websites from first concept to launch, with approvals from research teams along the way.</p>
+  <div class="steps">
+    <div class="step"><b aria-hidden="true">1</b><h3>Discover</h3><p>Gather requirements and content needs from stakeholders, researchers and users.</p></div>
+    <div class="step"><b aria-hidden="true">2</b><h3>Design</h3><p>Shape layouts in Figma within the brand and visual identity system.</p></div>
+    <div class="step"><b aria-hidden="true">3</b><h3>Build</h3><p>Develop themes, templates and Gutenberg blocks in HTML, CSS, JavaScript and PHP, versioned in Git.</p></div>
+    <div class="step"><b aria-hidden="true">4</b><h3>Test</h3><p>Check WCAG accessibility, cross-browser behaviour, responsiveness and usability.</p></div>
+    <div class="step"><b aria-hidden="true">5</b><h3>Launch and document</h3><p>Ship, then write guides so teams can maintain every site.</p></div>
+  </div>
+</div></section>
+
+<style>
+.tl{display:grid;border-left:2px solid var(--line);margin-left:7px}
+.job{position:relative;padding:0 0 30px 28px}
+.job::before{content:"";position:absolute;left:-9px;top:5px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--co)}
+.job.now::before{background:var(--y);border-color:#0d1120}
+.jh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;align-items:baseline}
+.jh h3{font-size:19px}
+.when{font-size:14px;color:var(--soft);font-weight:500;white-space:nowrap}
+.org{font-size:15px;color:var(--soft);margin:2px 0 8px}
+.job ul{margin:0;padding-left:18px}
+.job li{margin-bottom:5px;font-size:15.5px}
+.exp{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.6fr);gap:clamp(24px,5vw,64px)}
+.exp .side{position:sticky;top:96px;align-self:start}
+@media(max-width:860px){.exp{grid-template-columns:minmax(0,1fr)}.exp .side{position:static}}
+</style>
+<section class="band" id="experience"><div class="wrap exp">
+  <div class="side">
+    <h2>Experience</h2>
+    <p class="lede">Nearly three years delivering web and digital projects inside universities and enterprise organizations, working across departments with faculty researchers, coordinators, instructors, staff, students and employers.</p>
+  </div>
+  <div class="tl" id="jobs"></div>
+</div></section>
+
+<style>
+.alt{background:var(--panel)}
+.skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
+.sk{background:var(--bg);border:1.5px solid var(--line);border-radius:16px;padding:18px}
+.sk h3{font-size:17px;margin-bottom:12px}
+.sk .tags{margin-top:0;padding-top:0}
+.lead{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:18px}
+.lead div{border-top:3px solid var(--co);padding-top:14px}
+.lead h3{font-size:17px;margin-bottom:4px}
+.lead .when{display:block;margin-bottom:6px}
+.lead p{font-size:15.5px;margin:0}
+</style>
+<section class="band alt" id="skills"><div class="wrap">
+  <h2>Skills</h2>
+  <p class="lede">Front-end and WordPress depth, backed by design, accessibility, data, automation and IT operations experience.</p>
+  <div class="skills" id="skillGrid"></div>
+  <h3 class="sub">Leadership and community</h3>
+  <div class="lead" id="leadGrid"></div>
+  <h3 class="sub">Education and certifications</h3>
+  <div class="lead">
+    <div><h3>Bachelor of Computing Science</h3><span class="when">January 2021 – April 2026</span><p>Thompson Rivers University. Research Grant recipient (Fall 2025). Completed Digital Production (Winter 2026) using Adobe Photoshop and Illustrator.</p></div>
+    <div><h3>Tech Stewardship Certificate</h3><span class="when">Completed April 2024</span><p>Completed 15 modules on responsible tech development and shaping technology for the benefit of all.</p></div>
+  </div>
+</div></section>
+
+<style>
+.contact{background:var(--co);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+.contact p{color:#e6eaff;font-size:17px;max-width:48ch}
+.links{display:grid;gap:10px}
+.links a{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:58px;padding:12px 18px;background:#fff;color:#0d1120;border-radius:14px;text-decoration:none;font-weight:600;transition:transform .15s}
+.links a:hover{transform:translateX(4px)}
+.links small{font-weight:500;color:#4b5468;font-size:14px;overflow-wrap:anywhere;text-align:right}
+@media(max-width:760px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+footer{background:#0d1120;color:#aab2c8;padding:22px max(5vw,16px);font-size:14px}
+</style>
+<section class="band contact" id="contact"><div class="wrap">
+  <div>
+    <h2>Let's build something accessible.</h2>
+    <p>Open to web developer roles across Canada: remote, hybrid or on-site.</p>
+  </div>
+  <div class="links">
+    <a href="mailto:masanoangel@gmail.com">Email <small>masanoangel@gmail.com</small></a>
+    <a href="https://www.linkedin.com/in/angel-masano/">LinkedIn <small>linkedin.com/in/angel-masano</small></a>
+    <a href="https://github.com/AngelKm">GitHub <small>github.com/AngelKm</small></a>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap">© 2026 Angel Masano · Available across Canada</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const pv=document.getElementById('pv'),lab=document.getElementById('wlabel');
+const btns=[...document.querySelectorAll('.seg button')];
+const names={vDesk:'Fluid layout',vTab:'Cards reflow to 2 columns',vPhone:'Menu collapses, 1 column'};
+btns.forEach(b=>b.addEventListener('click',()=>{btns.forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));pv.style.width=b.dataset.w;lab.textContent=names[b.id];}));
+
+const web=[
+ {t:'Cultural Mapping Research Group',m:'WordPress · 2024',c1:'#1f3bff',c2:'#ffd84a',d:'Flagship research website with a custom theme, page templates and Gutenberg blocks. Its template system became the standard for 9 more research sites on TRU\'s WordPress multisite network.',tags:['WordPress Multisite','PHP','Gutenberg','WCAG'],u:'https://culturalmapping.trubox.ca/',l:'culturalmapping.trubox.ca'},
+ {t:'DrugAwareBC',m:'WordPress · 2024',c1:'#ff6f59',c2:'#0d1120',d:'Research hub on the toxic drug crisis in the trades, organizing interviews, videos, toolkits, reports and fact sheets, with updates on a training course.',tags:['WordPress','Plugins','Responsive design'],u:'https://drugawarebc.com/',l:'drugawarebc.com'},
+ {t:'Career Management Research Showcase',m:'WordPress · 2025',c1:'#ffd84a',c2:'#1f3bff',d:'Built and maintained as a Research Coach to publish students\' final research posters, with categories, a gallery and archives.',tags:['WordPress','Content management'],u:'https://coopshowcase.trubox.ca/',l:'coopshowcase.trubox.ca'},
+ {t:'TRU Resume Catalogue',m:'Pressbooks · 2025',c1:'#0e8f6e',c2:'#ffd84a',d:'Redesigned an open textbook with 10,000+ views, adding 18 sector resumes and cover letters, improving layout and accessibility, and building interactive job search tools used by 1,000+ students.',tags:['Pressbooks','HTML','CSS','Accessibility'],u:'https://resumecatalogue.pressbooks.tru.ca/',l:'resumecatalogue.pressbooks.tru.ca'},
+ {t:'Creating Quality Work-Integrated Learning',m:'Moodle · 2026',c1:'#0d1120',c2:'#ff6f59',d:'Full 8-module self-guided Moodle course for employers and community organizations, built with ACE-WIL BC/Yukon instructors and program partners, with knowledge checks and a certificate.',tags:['Moodle','HTML','CSS','WCAG','Course design'],u:'https://opencourses.tru.ca/course/view.php?id=47',l:'opencourses.tru.ca'},
+ {t:'Digital Onboarding System',m:'Capstone · 2025',c1:'#7a5cff',c2:'#ffd84a',d:'Client-commissioned onboarding website for Acres Enterprises, delivered by a team of three that I led, with the client\'s brand identity across every page.',tags:['Power Pages','Power Apps','Power Automate','Dataverse','JavaScript'],u:'https://www.linkedin.com/in/angel-masano/details/projects/',l:'View on LinkedIn'},
+ {t:'Philosophy Blog Website',m:'Full stack · 2023',c1:'#1430d6',c2:'#8ff0c3',d:'Functional, mobile-friendly blog with a MySQL database and PHP server-side logic that store, retrieve and display content dynamically.',tags:['PHP','MySQL','JavaScript','XAMPP']}
+];
+const other=[
+ {t:'Keystroke Dynamics Authentication Research',m:'Python · 2026',c1:'#0d1120',c2:'#8ff0c3',d:'Python pipeline extracting 17 biometric features from 26,259 keystroke events across 10 participants. Statistical analysis (paired t-tests, Wilcoxon, Cohen\'s d, ICC) identified dwell-time features as most reliable for continuous authentication.',tags:['Python','Data analysis','Statistics']},
+ {t:'Workflow Automation at BCLC',m:'Power Automate · 2024 to 2025',c1:'#0e8f6e',c2:'#1f3bff',d:'Automated employee check-in and records destruction processes, saving 100+ hours per month, cutting manual effort by 85% and supporting WorkSafe BC compliance.',tags:['Power Automate','SharePoint','Process improvement']},
+ {t:'AI Chatbot',m:'Python · 2024',c1:'#ffd84a',c2:'#ff6f59',d:'Philosophy chatbot using natural language processing (tokenization, stemming, text generation), trained on JSON data and handling 50+ user queries.',tags:['Python','NLP','JSON']},
+ {t:'Space Shooter Mobile Game',m:'Android · 2022',c1:'#ff6f59',c2:'#1f3bff',d:'Native Android game with four gameplay screens, score tracking and sound effects, supporting portrait and landscape orientations.',tags:['Java','Android Studio']}
+];
+const card=p=>`<article class="card"><div class="thumb" style="--c1:${p.c1};--c2:${p.c2}" aria-hidden="true"><div class="tw"><div class="tbar"><i></i><i></i><i></i></div><div class="tbody"><div><div class="tl1"></div><div class="tl2"></div><div class="tl3"></div><div class="tb2"></div></div><div class="timg"></div></div></div></div><div class="cb"><h3>${esc(p.t)}</h3><div class="meta">${esc(p.m)}</div><p>${esc(p.d)}</p><div class="tags">${p.tags.map(x=>`<span>${esc(x)}</span>`).join('')}</div>${p.u?`<a class="go" href="${esc(p.u)}">${esc(p.l)} ↗</a>`:''}</div></article>`;
+document.getElementById('webProjects').innerHTML=web.map(card).join('');
+document.getElementById('otherProjects').innerHTML=other.map(card).join('');
+
+const jobs=[
+ {t:'AI Model Evaluation Analyst',w:'October 2023 – Present',o:'DataAnnotation Tech (Remote)',now:1,b:['Evaluate and test 50,000+ lines of LLM-generated code in JavaScript, Python and SQL, achieving a 95% accuracy rate and a 20% increase in code efficiency.','Debug and correct 100+ instances of faulty code, delivering accurate alternatives that strengthen model training.']},
+ {t:'LMS Course Developer (Contract)',w:'March 2026 – November 2026',o:'ACE-WIL BC/Yukon (Remote)',b:['Built and formatted a full 8-module Moodle course in direct partnership with instructors and program partners.','Owned content creation, revision, course layout and interactive activity design, applying HTML, CSS and WCAG practices.']},
+ {t:'Research Coach',w:'September 2025 – December 2025',o:'Thompson Rivers University',b:['Led a student research project on AI\'s impact on knowledge work and human skills, with weekly in-class coaching, one-on-one support and self-curated presentation materials.','Co-organized and led a focus group bringing students together with 20+ employers from 15 companies.','Built and maintained the research showcase website and published every student\'s final poster.']},
+ {t:'Educational Content Development Assistant',w:'May 2025 – December 2025',o:'Thompson Rivers University',b:['Redesigned the TRU Resume Catalogue Pressbooks textbook (10,000+ views), adding 18 sector resumes and cover letters.','Developed interactive job search tools used by 1,000+ students and led a student focus group that shaped revisions.']},
+ {t:'Business Technology Analyst Co-op',w:'September 2024 – April 2025',o:'BCLC (Remote)',b:['Developed Power Automate workflows saving 100+ hours per month and reducing manual effort by 85%.','Handled 20+ software tickets per week in ServiceNow and Jira and managed Microsoft, Adobe and Miro licenses, recovering 20+ per month.','Led a 9-person hackathon that improved data accuracy by 80%, and created technical documentation for future employees.']},
+ {t:'Research Web Developer Co-op',w:'January 2024 – September 2024',o:'Thompson Rivers University',b:['Designed and developed 11 research websites on TRU\'s WordPress multisite network with HTML, CSS, JavaScript and PHP.','Built a custom theme, templates and Gutenberg blocks, and configured, customized and maintained plugins.','Managed source code with Git, worked in Agile Scrum cycles, resolved WCAG, browser and usability issues, and wrote documentation for future staff.']},
+ {t:'Customer Service and Sales',w:'Earlier roles',o:'Michaels Crafts Store (Cashier) and SoftMoc Inc. (Sales Representative)',b:['Built interpersonal, problem-solving and client service skills in fast-paced, customer-facing environments.']}
+];
+document.getElementById('jobs').innerHTML=jobs.map(j=>`<div class="job${j.now?' now':''}"><div class="jh"><h3>${esc(j.t)}</h3><span class="when">${esc(j.w)}</span></div><div class="org">${esc(j.o)}</div><ul>${j.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+
+const skills=[
+ ['Front end',['HTML5','CSS3','JavaScript','Responsive design','Bootstrap','React']],
+ ['WordPress and CMS',['WordPress Multisite','Custom themes and templates','Gutenberg blocks','Plugin configuration','Pressbooks','Moodle']],
+ ['UI and UX design',['Figma','Adobe Photoshop','Adobe Illustrator','UX principles','Visual identity systems']],
+ ['Accessibility and QA',['WCAG','Inclusive design','Cross-browser testing','Debugging','Usability testing','Quality assurance']],
+ ['Back end and data',['PHP','MySQL','SQL','Python','Node.js','Dataverse','Data analysis']],
+ ['Automation and Microsoft',['Power Automate','Power Apps','Power Pages','SharePoint Online','Microsoft 365']],
+ ['IT operations',['ServiceNow','Jira','PowerShell','Software licensing','Windows','macOS','Linux']],
+ ['Ways of working',['Git and GitHub','Agile and Scrum','Requirements gathering','Technical documentation','Stakeholder engagement','Team leadership']]
+];
+document.getElementById('skillGrid').innerHTML=skills.map(([h,l])=>`<div class="sk"><h3>${esc(h)}</h3><div class="tags">${l.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`).join('');
+
+const lead=[
+ ['Employer Focus Group and Networking Event','November 2025','Co-organized and led a focus group with 20+ employers from 15 companies exploring AI\'s impact on knowledge work and human skills.'],
+ ['Undergraduate Research and Innovation Conference','March 2024','Presented to students and employers on imposter syndrome in professional roles, its causes and its impact.'],
+ ['BCLC Community Volunteer','November 2024 – March 2025','Set up the Indigenous Vendor Showcase venue and directed 10+ vendors, and served food to community members.'],
+ ['Kamloops Multicultural Society','June 2022 – June 2024','Led and collaborated with volunteers to set up the Canada Day FolkFest venue in under 3 hours.']
+];
+document.getElementById('leadGrid').innerHTML=lead.map(([h,w,p])=>`<div><h3>${esc(h)}</h3><span class="when">${esc(w)}</span><p>${esc(p)}</p></div>`).join('');
+}
+</script>
+</body>
+</html>
